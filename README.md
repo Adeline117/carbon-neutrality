@@ -1,6 +1,35 @@
-# On-Chain Carbon Credit Quality Rating Framework
+# On-Chain Carbon Credit Quality Rating
 
-A standardized quality classification system for on-chain carbon credits, addressing the fundamental problem that plagued Toucan Protocol and similar tokenized carbon markets: the inability to distinguish low-quality from high-quality credits within pooled instruments.
+> Tokenized carbon markets collapsed because good and junk credits were dumped into the same fungible token. This project puts a transparent **AAA–B quality grade on-chain** — so smart contracts can reject the junk before it pools.
+
+![Solidity](https://img.shields.io/badge/Solidity-Foundry-363636?logo=solidity)
+![Tests](https://img.shields.io/badge/Foundry%20tests-49%20passing-brightgreen)
+![Python](https://img.shields.io/badge/analysis-Python-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
+
+A standardized, reproducible quality-rating methodology for on-chain carbon credits — plus the Solidity contracts to enforce it. It tackles the failure that sank Toucan Protocol's BCT pool: with no way to tell low-quality credits from high-quality ones inside a pooled token, adverse selection drove effective quality (and price) toward zero. Here, every credit carries a verifiable grade, and pools can gate deposits on it.
+
+<table>
+<tr>
+<td><img src="./figures/fig1_composition.png" width="100%"/></td>
+<td><img src="./figures/fig2_price_quality.png" width="100%"/></td>
+</tr>
+<tr>
+<td align="center"><em>Credit quality composition</em></td>
+<td align="center"><em>Price vs. quality</em></td>
+</tr>
+</table>
+
+## 🚀 Quick start
+
+```bash
+forge test                                   # 49 Foundry tests (rating, EAS adapter, gas, integration)
+pip install -r requirements.txt              # Python scorer + analysis
+# reproduce the paper figures & headline numbers:
+python tools/generate_figures.py
+python tools/verify_headline_numbers.py
+```
+See [`REPRODUCING.md`](./REPRODUCING.md) for the full paper-reproduction path and `script/README.md` for the Base Sepolia deployment runbook.
 
 ## Problem Statement
 
