@@ -1,13 +1,13 @@
 # On-Chain Carbon Credit Quality Rating
 
-> Tokenized carbon markets collapsed because good and junk credits were dumped into the same fungible token. This project puts a transparent **AAA–B quality grade on-chain** — so smart contracts can reject the junk before it pools.
+> Tokenized carbon markets lost value because high- and low-quality credits were pooled into the same fungible token. This project puts an AAA–B quality grade on-chain so that smart contracts can reject low-quality credits before they enter a pool.
 
 ![Solidity](https://img.shields.io/badge/Solidity-Foundry-363636?logo=solidity)
 ![Tests](https://img.shields.io/badge/Foundry%20tests-49%20passing-brightgreen)
 ![Python](https://img.shields.io/badge/analysis-Python-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-A standardized, reproducible quality-rating methodology for on-chain carbon credits — plus the Solidity contracts to enforce it. It tackles the failure that sank Toucan Protocol's BCT pool: with no way to tell low-quality credits from high-quality ones inside a pooled token, adverse selection drove effective quality (and price) toward zero. Here, every credit carries a verifiable grade, and pools can gate deposits on it.
+A standardized, reproducible quality-rating methodology for on-chain carbon credits, plus the Solidity contracts to enforce it. It addresses the failure that affected Toucan Protocol's BCT pool: with no way to tell low-quality credits from high-quality ones inside a pooled token, adverse selection drove effective quality (and price) toward zero. Here, every credit carries a verifiable grade, and pools can gate deposits on it.
 
 <table>
 <tr>
@@ -20,7 +20,7 @@ A standardized, reproducible quality-rating methodology for on-chain carbon cred
 </tr>
 </table>
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 forge test                                   # 49 Foundry tests (rating, EAS adapter, gas, integration)
@@ -68,10 +68,10 @@ This project develops a transparent, reproducible quality rating methodology tha
 
 Rather than prescribing a single consensus method upfront, this project takes an iterative approach:
 
-1. **Phase 1 -- Workshop Paper** (current): Define candidate dimensions, survey existing frameworks, propose initial weighting
-2. **Phase 2 -- Expert Consultation**: Gather feedback from carbon market practitioners, registry experts, and blockchain developers
-3. **Phase 3 -- Pilot Implementation**: Deploy rating logic as on-chain smart contract with sample credits
-4. **Phase 4 -- Refinement**: Adjust weights and thresholds based on empirical testing and expert consensus
+1. **Phase 1 -- Workshop Paper** (current): Define candidate dimensions, survey existing frameworks, propose initial weighting.
+2. **Phase 2 -- Expert Consultation**: Gather feedback from carbon market practitioners, registry experts, and blockchain developers.
+3. **Phase 3 -- Pilot Implementation**: Deploy rating logic as an on-chain smart contract with sample credits.
+4. **Phase 4 -- Refinement**: Adjust weights and thresholds based on empirical testing and expert consensus.
 
 ## Key References
 
@@ -167,13 +167,13 @@ Once deployed (see `script/README.md` for the runbook), the framework offers thr
 | Read API (no RPC required) | `https://<user>.github.io/carbon-neutrality/api/v0.4.1/ratings.json` |
 | Interactive demo (no wallet required) | `https://<user>.github.io/carbon-neutrality/demo/` |
 
-A 16-credit seed dataset (Toucan BCT/NCT/CHAR/Kariba, Moss MCO2, Nori NRT, Puro CDR, Rainbow biochar, Heirloom DAC, Climeworks Orca, Charm Industrial, JPMorgan Kinexys, Open Forest Protocol, Regen Network, C3, Flowcarbon) is written on-chain as `MockCarbonCredit` ERC-20s. Pick any of them in the demo to see the seven dimension bars, composite, final grade, methodology version, expiry, and evidence hash — all fetched live from the deployed contract via a daily GitHub Action snapshot to GitHub Pages.
+A 16-credit seed dataset (Toucan BCT/NCT/CHAR/Kariba, Moss MCO2, Nori NRT, Puro CDR, Rainbow biochar, Heirloom DAC, Climeworks Orca, Charm Industrial, JPMorgan Kinexys, Open Forest Protocol, Regen Network, C3, Flowcarbon) is written on-chain as `MockCarbonCredit` ERC-20s. Pick any of them in the demo to see the seven dimension bars, composite, final grade, methodology version, expiry, and evidence hash, all fetched live from the deployed contract via a daily GitHub Action snapshot to GitHub Pages.
 
 **Limitations of this deployment:**
-1. Single-rater testnet key — not decentralized; see `docs/decentralized-rater-design.md` for the v0.5 plan
-2. Author attestations only — no registry or agency endorsement
-3. Base Sepolia — no economic value, no mainnet exposure
-4. Scores are archetype judgment from public documentation — the `MockCarbonCredit` addresses are NOT the real Toucan/Moss/Nori tokens (those live on Polygon)
+1. Single-rater testnet key, not decentralized; see `docs/decentralized-rater-design.md` for the v0.5 plan
+2. Author attestations only, with no registry or agency endorsement
+3. Base Sepolia, with no economic value and no mainnet exposure
+4. Scores are archetype judgment from public documentation; the `MockCarbonCredit` addresses are NOT the real Toucan/Moss/Nori tokens (those live on Polygon)
 
 See `docs/v0.4.1-deployment-notes.md` for the MCC-* address table and `docs/announcement-v0.4.1.md` for the (held) public announcement text.
 
